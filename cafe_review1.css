@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รีวิวคาเฟ่ Workshop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9acd, #ffc9dd, #ffb3d6);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #ff6b9d, #ff8fab);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #ff8fab;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            background: none;
+            border: none;
+            color: white;
+            padding: 15px 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-tab:hover,
+        .nav-tab.active {
+            background: rgba(255, 255, 255, 0.2);
+            border-bottom-color: white;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #d63384;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffb3d6;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #ff6b9d;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px dashed #ffb3d6;
+            border-radius: 10px;
+            background: #fff5f8;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff6b9d, #ff8fab);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #dc3545, #e74c3c);
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+        }
+
+        .review-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #ff6b9d;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .review-info h3 {
+            color: #d63384;
+            margin-bottom: 5px;
+        }
+
+        .review-meta {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .category-badge {
+            background: linear-gradient(45deg, #ff6b9d, #ff8fab);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        .review-image {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .rating {
+            color: #ffd700;
+            font-size: 20px;
+            margin: 10px 0;
+        }
+
+        .filter-section {
+            background: #fff5f8;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 2px solid #ffb3d6;
+            color: #d63384;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #ff6b9d;
+            color: white;
+            border-color: #ff6b9d;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #28a745;
+        }
+
+        @media (max-width: 768px) {
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .filter-buttons {
+                justify-content: center;
+            }
+            
+            .review-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .category-badge {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎨 รีวิวคาเฟ่ Workshop 🎨</h1>
+            <p>แบ่งปันประสบการณ์การเรียน Workshop ที่น่าประทับใจของคุณ</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('write-review')">เขียนรีวิว</button>
+            <button class="nav-tab" onclick="showSection('all-reviews')">รีวิวทั้งหมด</button>
+        </div>
+
+        <div class="content">
+            <!-- Write Review Section -->
+            <div id="write-review" class="section active">
+                <h2 style="color: #d63384; margin-bottom: 30px;">✍️ เขียนรีวิวใหม่</h2>
+                
+                <form id="reviewForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="reviewer-name">ชื่อผู้รีวิว *</label>
+                        <input type="text" id="reviewer-name" name="reviewer-name" required>
+                    </div>
+
+                     <div class="form-group">
+                        <label for="review-title">ชื่อคาเฟ่ *</label>
+                        <input type="text" id="review-title" name="review-title" placeholder="เช่น: Workshop วาดรูปที่สนุกมาก!" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="workshop-category">หมวดหมู่ Workshop *</label>
+                        <select id="workshop-category" name="workshop-category" required>
+                            <option value="">เลือกหมวดหมู่...</option>
+                            <option value="วาดรูประบายสี">🎨 วาดรูประบายสี</option>
+                            <option value="ปั้นเซรามิก">🏺 ปั้นเซรามิก</option>
+                            <option value="ทำเทียนหอม">🕯️ ทำเทียนหอม</option>
+                            <option value="ร้อยลูกปัด">📿 ร้อยลูกปัด</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rating">คะแนน *</label>
+                        <select id="rating" name="rating" required>
+                            <option value="">ให้คะแนน...</option>
+                            <option value="5">⭐⭐⭐⭐⭐ (5 ดาว)</option>
+                            <option value="4">⭐⭐⭐⭐ (4 ดาว)</option>
+                            <option value="3">⭐⭐⭐ (3 ดาว)</option>
+                            <option value="2">⭐⭐ (2 ดาว)</option>
+                            <option value="1">⭐ (1 ดาว)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="review-content">รีวิว *</label>
+                        <textarea id="review-content" name="review-content" rows="5" placeholder="เล่าประสบการณ์ในการเรียน Workshop..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="review-image">รูปภาพ (ไม่บังคับ)</label>
+                        <input type="file" id="review-image" name="review-image" accept="image/*">
+                        <small style="color: #666;">รองรับไฟล์: JPG, PNG, GIF (ไม่เกิน 5MB)</small>
+                    </div>
+
+                    <button type="submit" class="btn">📝 ส่งรีวิว</button>
+                </form>
+            </div>
+
+            <!-- All Reviews Section -->
+            <div id="all-reviews" class="section">
+                <h2 style="color: #d63384; margin-bottom: 20px;">📝 รีวิวทั้งหมด</h2>
+
+                <div class="filter-section">
+                    <h3 style="color: #d63384; margin-bottom: 15px;">กรองตามหมวดหมู่:</h3>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" onclick="filterReviews('all')">ทั้งหมด</button>
+                        <button class="filter-btn" onclick="filterReviews('วาดรูประบายสี')">🎨 วาดรูประบายสี</button>
+                        <button class="filter-btn" onclick="filterReviews('ปั้นเซรามิก')">🏺 ปั้นเซรามิก</button>
+                        <button class="filter-btn" onclick="filterReviews('ทำเทียนหอม')">🕯️ ทำเทียนหอม</button>
+                        <button class="filter-btn" onclick="filterReviews('ร้อยลูกปัด')">📿 ร้อยลูกปัด</button>
+                    </div>
+                </div>
+
+                <div id="reviews-container">
+                    <!-- Reviews will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data for demonstration
+        let reviews = [
+            {
+                id: 1,
+                name: "สาวน้อย",
+                email: "saonoi@email.com",
+                category: "วาดรูประบายสี",
+                rating: 5,
+                title: "Workshop วาดรูปสีน้ำที่สวยงาม",
+                content: "ชอบมากค่ะ! ครูสอนดีมาก อธิบายละเอียด บรรยากาศดี กาแฟอร่อย ได้ผลงานสวยๆ กลับบ้านด้วย แนะนำเลยค่ะ",
+                image: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmZiM2Q2Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZmlsbD0iI2Q2MzM4NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPvCfjoggV29ya3Nob3AgVGh1bWJuYWlsPC90ZXh0Pjwvc3ZnPg==",
+                date: "2024-09-01"
+            },
+            {
+                id: 2,
+                name: "คุณแม่มือใหม่",
+                email: "mommynew@email.com", 
+                category: "ปั้นเซรามิก",
+                rating: 4,
+                title: "สนุกดี เหมาะกับมือใหม่",
+                content: "เป็น Workshop ที่ดีสำหรับมือใหม่ ครูใจดี สอนอย่างละเอียด แต่เวลาค่อนข้างกระชั้น อยากให้เพิ่มเวลาหน่อยค่ะ",
+                image: "",
+                date: "2024-09-02"
+            },
+            {
+                id: 3,
+                name: "วัยรุ่นสร้างสรรค์",
+                email: "creative@email.com",
+                category: "ทำเทียนหอม",
+                rating: 5,
+                title: "หอมมาก ได้เทียนสวยๆ",
+                content: "ได้เทียนหอมสวยๆ กลับบ้าน กลิ่นหอมมาก วัสดุดี ครูสอนเก่ง บรรยากาศดี จะมาอีกแน่นอน!",
+                image: "",
+                date: "2024-09-03"
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        // Show specific section
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+            
+            // If showing all reviews, refresh the display
+            if (sectionName === 'all-reviews') {
+                displayReviews();
+            }
+        }
+
+        // Handle form submission
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const imageFile = formData.get('review-image');
+            
+            // Create new review object
+            const newReview = {
+                id: Date.now(),
+                name: formData.get('reviewer-name'),
+                email: formData.get('reviewer-email'),
+                category: formData.get('workshop-category'),
+                rating: parseInt(formData.get('rating')),
+                title: formData.get('review-title'),
+                content: formData.get('review-content'),
+                image: '',
+                date: new Date().toISOString().split('T')[0]
+            };
+
+            // Handle image upload
+            if (imageFile && imageFile.size > 0) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    newReview.image = e.target.result;
+                    saveReview(newReview);
+                };
+                reader.readAsDataURL(imageFile);
+            } else {
+                saveReview(newReview);
+            }
+        });
+
+        function saveReview(review) {
+            reviews.unshift(review);
+            
+            // Show success message
+            showSuccessMessage();
+            
+            // Reset form
+            document.getElementById('reviewForm').reset();
+            
+            // Switch to reviews section after 2 seconds
+            setTimeout(() => {
+                showSection('all-reviews');
+                // Simulate clicking the all reviews tab
+                document.querySelectorAll('.nav-tab')[1].classList.add('active');
+                document.querySelectorAll('.nav-tab')[0].classList.remove('active');
+            }, 2000);
+        }
+
+        function showSuccessMessage() {
+            const message = document.createElement('div');
+            message.className = 'success-message';
+            message.innerHTML = '✅ รีวิวของคุณถูกบันทึกเรียบร้อยแล้ว! กำลังพาไปดูรีวิวทั้งหมด...';
+            
+            const form = document.getElementById('reviewForm');
+            form.parentNode.insertBefore(message, form);
+            
+            setTimeout(() => {
+                message.remove();
+            }, 3000);
+        }
+
+        // Filter reviews
+        function filterReviews(category) {
+            currentFilter = category;
+            
+            // Update filter button states
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            displayReviews();
+        }
+
+        // Display reviews
+        function displayReviews() {
+            const container = document.getElementById('reviews-container');
+            let filteredReviews = reviews;
+            
+            if (currentFilter !== 'all') {
+                filteredReviews = reviews.filter(review => review.category === currentFilter);
+            }
+            
+            if (filteredReviews.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; color: #666; padding: 40px;">
+                        <p style="font-size: 18px;">😔 ยังไม่มีรีวิวในหมวดหมู่นี้</p>
+                        <p>เป็นคนแรกที่เขียนรีวิวสิ!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = filteredReviews.map(review => `
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-info">
+                            <h3>${review.title}</h3>
+                            <div class="review-meta">
+                                โดย: ${review.name} | ${formatDate(review.date)}
+                                <span class="category-badge">${review.category}</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-danger" onclick="deleteReview(${review.id})" style="margin-left: auto;">
+                            🗑️ ลบ
+                        </button>
+                    </div>
+                    
+                    <div class="rating">
+                        ${generateStars(review.rating)}
+                        <span style="color: #666; font-size: 14px;">(${review.rating}/5)</span>
+                    </div>
+                    
+                    ${review.image ? `<img src="${review.image}" alt="รูปรีวิว" class="review-image">` : ''}
+                    
+                    <p style="line-height: 1.6; color: #333; margin-top: 15px;">
+                        ${review.content}
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        // Generate star rating display
+        function generateStars(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                stars += i <= rating ? '⭐' : '☆';
+            }
+            return stars;
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('th-TH', options);
+        }
+
+        // Delete review
+        function deleteReview(reviewId) {
+            if (confirm('คุณแน่ใจหรือไม่ที่จะลบรีวิวนี้?')) {
+                reviews = reviews.filter(review => review.id !== reviewId);
+                displayReviews();
+            }
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            displayReviews();
+        });
+    </script>
+</body>
+</html>
